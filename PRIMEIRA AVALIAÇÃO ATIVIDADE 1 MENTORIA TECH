@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class Avaliação_1_Atividade_1_Sistema_Escolar {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        double[] notas = new double[8];
+
+        // Entrada das 8 notas
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Digite a nota do " + (i + 1) + "º bimestre: ");
+            notas[i] = entrada.nextDouble();
+        }
+
+        // Exibe as médias bimestrais (neste caso, cada nota já é a média do bimestre)
+        // for (int i = 0; i < 8; i++) será usado para repetir a operação até chegar ao número máximo de 8, quantidade de avaliações por ano, será usado o int (inteiro), por quê se refere ao número de avaliações e não às notas, pois estas podem ser fracionárias, usando-se assim o double
+       
+        System.out.println("\n* Média do Bimestre *");
+        for (int i = 0; i < 8; i++) {
+            System.out.println((i + 1) + "º Bimestre: " + notas[i]);
+        }
+
+        // Calcular as médias de cada semestre (usar double para receber fração)
+        double semestre20251 = (notas[0] + notas[1] + notas[2] + notas[3]) / 4;
+        double semestre20252 = (notas[4] + notas[5] + notas[6] + notas[7]) / 4;
+
+        System.out.println("\n *Média do Semestre* ");
+        System.out.println("1º Semestre: " + semestre20251);
+        System.out.println("2º Semestre: " + semestre20252);
+
+        // Para gerar a Média Final, utilizando fração, usa-se o double
+        double mediafinal = (semestre20251 + semestre20252) / 2;
+
+        System.out.println("\n=== Média Final ===");
+        System.out.println("Média Final: " + mediafinal);
+
+        entrada.close();
+    }
+}
